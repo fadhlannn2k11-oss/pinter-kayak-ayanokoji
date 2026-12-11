@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090910">
+<title>ACADEMY OF THE ELITE V3.0</title>
+<style>
+:root{--bg:#090910;--panel:#141421;--panel2:#1b1b2b;--gold:#d8b45c;--gold2:#f0d58b;--purple:#7954b7;--text:#f4f1e9;--muted:#aaa6b5;--green:#48c78e;--red:#ed6a75;--line:#343044}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#28203b 0,#090910 55%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh}
+button,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:14px 15px 34px}.header{padding:34px 4px 16px;text-align:center;background:#0c0b14;border-bottom:1px solid var(--line);border-radius:0 0 18px 18px}.logo{width:82px;height:82px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:linear-gradient(145deg,#171225,#09090f);border:2px solid var(--gold);box-shadow:0 0 25px #7954b755}.logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}.logo svg{width:68px;height:68px}.brand{font-size:clamp(20px,5vw,28px);letter-spacing:2px;font-weight:900;color:var(--gold2);margin:0}.version{font-size:11px;letter-spacing:3px;color:var(--muted);margin-top:4px}.quote{margin:17px 0 13px;padding:22px 18px;background:linear-gradient(135deg,#201a30,#11111b);border:1px solid #59467b;border-radius:17px;box-shadow:0 8px 25px #0005}.quote p{font-size:clamp(18px,4.8vw,24px);line-height:1.45;font-weight:700;margin:0 0 12px}.quote small{color:var(--gold2);letter-spacing:.5px}.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:800;background:linear-gradient(135deg,var(--gold2),#b88a35);color:#17121a;min-height:46px}.btn.secondary{background:#282438;color:var(--text);border:1px solid #514765}.btn.purple{background:linear-gradient(135deg,#8e68c9,#57388a);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.wide{width:100%}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.stat,.card{background:linear-gradient(145deg,#191827,#11111a);border:1px solid var(--line);border-radius:15px;padding:14px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;color:var(--gold2);margin-top:4px}.progress{height:8px;background:#343044;border-radius:99px;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));width:0}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px 0;position:sticky;top:0;z-index:5;background:#090910eF;padding:8px 0;backdrop-filter:blur(10px)}.nav button{background:#191725;color:#c9c4d4;border:1px solid var(--line);border-radius:10px;padding:11px 5px;font-size:12px;font-weight:800}.nav button.active{background:#302641;border-color:var(--gold);color:var(--gold2)}.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}h2{font-size:20px;margin:12px 0;color:var(--gold2)}h3{font-size:16px;margin:4px 0 10px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.field{width:100%;padding:12px;border-radius:10px;background:#0d0c15;color:var(--text);border:1px solid #494258;margin:6px 0 12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;background:#211f2e;border:1px solid #40394e;border-radius:12px;color:var(--text);min-height:48px}.choice:active{transform:scale(.99)}.choice.correct{border:2px solid var(--green);background:#123126}.choice.wrong{border:2px solid var(--red);background:#351a25}.feedback{padding:13px;border-radius:12px;margin:12px 0;background:#242235;border:1px solid var(--line);line-height:1.5}.feedback.good{border-color:var(--green)}.feedback.bad{border-color:var(--red)}.hidden{display:none!important}.question{font-size:18px;line-height:1.5;font-weight:700;margin:14px 0}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#302641;color:var(--gold2);font-size:11px;font-weight:800}.timer{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:900;font-size:20px}.list{padding-left:18px;color:var(--muted);line-height:1.8}.barrow{display:grid;grid-template-columns:95px 1fr 38px;gap:8px;align-items:center;margin:9px 0;font-size:12px}.bar{height:10px;border-radius:20px;background:#343044;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--gold))}.history{border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}.darkmode{background:#050509}.watch{color:#ff707d;text-align:center;letter-spacing:2px;font-weight:900;font-size:12px;margin:5px 0 12px}.footer{text-align:center;color:#777184;font-size:11px;padding:22px 0 12px}.toast{position:fixed;left:50%;bottom:calc(25px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#262238;border:1px solid var(--gold);color:white;padding:11px 16px;border-radius:12px;z-index:20;max-width:90%;box-shadow:0 8px 25px #0009}.confetti{position:fixed;inset:0;pointer-events:none;z-index:15;animation:flash .45s ease}@keyframes flash{0%{background:#47d69a33}100%{background:transparent}}@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.stats{grid-template-columns:repeat(4,1fr)}.nav{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header">
+ <div class="logo" id="logoBox">
+  <img id="userLogo" src="logo.png" alt="Logo Academy" onerror="this.style.display='none';document.getElementById('fallbackLogo').style.display='block'">
+  <svg id="fallbackLogo" viewBox="0 0 100 100" style="display:none" aria-label="Logo sementara"><circle cx="50" cy="50" r="46" fill="#171225" stroke="#d8b45c" stroke-width="3"/><path d="M22 66 Q18 32 48 24 Q72 20 79 48 L75 73 L57 82 L34 78Z" fill="#9a653e" stroke="#d8b45c" stroke-width="2"/><path d="M25 43 L38 20 L43 34 L55 15 L59 34 L75 26 L72 46Z" fill="#503321"/><path d="M47 49 L66 46 L58 54Z" fill="#f0d58b"/><path d="M35 15 L42 5 L49 15 L56 5 L63 16" fill="none" stroke="#e8c46b" stroke-width="3"/></svg>
+ </div>
+ <h1 class="brand">ACADEMY OF THE ELITE</h1><div class="version">INTELLIGENCE TRAINING • VERSION 3.0</div>
+</header>
+
+<section class="quote">
+ <p>“Tekanan yang berlebihan dari berbagai pihak membuat seseorang sadar kalo dia harus terus berkembang”</p>
+ <small>— Buat oleh Fadhlan</small>
+ <button class="btn wide" style="margin-top:16px" onclick="go('home')">Mulai Berkembang</button>
+</section>
+
+<div class="stats">
+ <div class="stat"><span class="label">TOTAL XP</span><strong id="xp">0</strong><div class="progress"><span id="xpbar"></span></div><span class="muted" id="xpnext">0 / 200 XP</span></div>
+ <div class="stat"><span class="label">LEVEL</span><strong id="level">1</strong><span class="muted">Level perkembangan</span></div>
+ <div class="stat"><span class="label">KASTA</span><strong id="rank">F</strong><span class="muted" id="rankText">Awal perjalanan</span></div>
+ <div class="stat"><span class="label">STREAK</span><strong id="streak">0 🔥</strong><span class="muted">Hari berlatih</span></div>
+</div>
+
+<nav class="nav">
+ <button class="active" data-page="home" onclick="go('home')">BERANDA</button>
+ <button data-page="practice" onclick="go('practice')">LATIHAN</button>
+ <button data-page="exam" onclick="go('exam')">TRY OUT</button>
+ <button data-page="quotes" onclick="go('quotes')">QUOTES</button>
+ <button data-page="stats" onclick="go('stats')">STATISTIK</button>
+ <button data-page="profile" onclick="go('profile')">PROFIL</button>
+</nav>
+
+<main>
+<section class="page active" id="home">
+ <h2>Dashboard Akademi</h2>
+ <div class="card">
+  <div class="row between"><h3>Misi Harian</h3><span class="pill" id="missionStatus">BELUM SELESAI</span></div>
+  <p class="muted">Jawab 5 soal latihan dengan benar hari ini untuk memperoleh 50 XP bonus.</p>
+  <div class="progress"><span id="missionBar"></span></div>
+  <p class="muted" id="missionProgress">0 / 5 jawaban benar hari ini</p>
+  <button class="btn secondary wide" onclick="go('practice')">Kerjakan Misi</button>
+ </div>
+ <h2>Mulai Latihan</h2>
+ <div class="grid2">
+  <button class="btn secondary" onclick="go('practice')">Latihan Soal</button>
+  <button class="btn purple" onclick="go('exam')">Try Out 20 Soal</button>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>Jalur Kasta</h3><p class="muted">F → E → D → C → B → A → S</p><p class="muted">Mode Ayanokoji terbuka setelah mencapai kasta B. Kembangkan kemampuan secara bertahap.</p></div>
+</section>
+
+<section class="page" id="practice">
+ <h2>Ruang Latihan</h2>
+ <div class="card">
+  <label class="muted">Kategori</label>
+  <select class="field" id="category">
+   <option value="all">Semua kategori</option><option value="Logika">Logika</option><option value="Analisis & Penalaran">Analisis & Penalaran</option><option value="Memori & Perhatian">Memori & Perhatian</option><option value="Matematika Cepat">Matematika Cepat</option><option value="Strategi">Wawasan & Strategi</option>
+  </select>
+  <label class="muted">Tingkat kesulitan</label>
+  <select class="field" id="difficulty" onchange="checkDifficulty()">
+   <option value="easy">Gampang • +5 XP • 60 detik</option><option value="medium">Sedang • +10 XP • 45 detik</option><option value="hard">Susah • +20 XP • 30 detik</option><option value="ayanokoji">Mode Ayanokoji • +50 / -5 XP • 20 detik</option>
+  </select>
+  <div id="lockNotice" class="muted hidden">Mode Ayanokoji terkunci. Capai kasta B terlebih dahulu.</div>
+  <button class="btn wide" onclick="startPractice()">Mulai Soal Acak</button>
+ </div>
+ <div id="practiceBox" class="card hidden" style="margin-top:12px">
+  <div class="row between"><span class="pill" id="qCategory">LOGIKA</span><span class="timer" id="timer">60</span></div>
+  <div id="watch" class="watch hidden">KAMU SEDANG DIAWASI OLEH AYANOKOJI</div>
+  <div class="muted" id="qCount">Latihan mandiri</div><div class="question" id="question"></div>
+  <div id="options"></div><div id="feedback" class="feedback hidden"></div>
+  <button id="nextBtn" class="btn wide hidden" onclick="nextPractice()">Soal Berikutnya</button>
+ </div>
+</section>
+
+<section class="page" id="exam">
+ <h2>Uji Coba Akademi</h2>
+ <div class="card" id="examSetup">
+  <p class="muted">20 soal • 15 menit • skor akhir dan evaluasi. Pilih tingkat kesulitan sebelum ujian.</p>
+  <select class="field" id="examDifficulty" onchange="checkExamDifficulty()">
+   <option value="easy">Gampang</option><option value="medium">Sedang</option><option value="hard">Susah</option><option value="ayanokoji">Mode Ayanokoji</option>
+  </select><div class="muted hidden" id="examLock">Mode Ayanokoji terbuka setelah kasta B.</div>
+  <button class="btn purple wide" onclick="startExam()">Mulai Try Out</button>
+ </div>
+ <div class="card hidden" id="examBox" style="margin-top:12px">
+  <div class="row between"><span class="pill" id="examCounter">SOAL 1/20</span><span class="timer" id="examTimer">15:00</span></div>
+  <div class="watch hidden" id="examWatch">KAMU SEDANG DIAWASI OLEH AYANOKOJI</div>
+  <div class="question" id="examQuestion"></div><div id="examOptions"></div>
+  <button class="btn wide" id="examNext" onclick="examNext()" disabled>Berikutnya</button>
+ </div>
+ <div class="card hidden" id="examResult" style="margin-top:12px"></div>
+</section>
+
+<section class="page" id="quotes">
+ <h2>Ruang Refleksi</h2><p class="muted">Kalimat original bertema disiplin, observasi, dan pengembangan diri.</p>
+ <div class="card"><div class="pill">QUOTE ACAK</div><p class="question" id="quoteText"></p><button class="btn secondary wide" onclick="randomQuote()">Acak Quotes</button></div>
+ <div class="card" style="margin-top:10px"><h3>Koleksi 30 Quotes</h3><div id="quoteList"></div></div>
+</section>
+
+<section class="page" id="stats">
+ <h2>Statistik Perkembangan</h2>
+ <div class="grid2">
+  <div class="stat"><span class="label">BENAR</span><strong id="correctTotal">0</strong></div>
+  <div class="stat"><span class="label">DIJAWAB</span><strong id="answeredTotal">0</strong></div>
+  <div class="stat"><span class="label">AKURASI</span><strong id="accuracy">0%</strong></div>
+  <div class="stat"><span class="label">XP TOTAL</span><strong id="statXP">0</strong></div>
+ </div>
+ <div class="card"><h3>Akurasi per Kategori</h3><div id="categoryChart"></div></div>
+ <div class="card" style="margin-top:10px"><h3>Riwayat Latihan</h3><div id="history"></div></div>
+</section>
+
+<section class="page" id="profile">
+ <h2>Profil Peserta</h2>
+ <div class="card"><div class="row between"><h3>ACADEMY ID</h3><span class="pill">V3.0</span></div><p class="question" id="profileRank">Kasta F</p><p class="muted" id="profileInfo"></p><button class="btn secondary wide" onclick="exportProgress()">Ekspor Data Progres</button><button class="btn secondary wide" style="margin-top:8px" onclick="resetProgress()">Reset Progres</button><p class="muted">Data disimpan secara lokal di perangkat ini. Jangan hapus data aplikasi/browser jika ingin mempertahankan progres.</p></div>
+</section>
+</main>
+<div class="footer">ACADEMY OF THE ELITE • TRAIN YOUR MIND • OFFLINE EDITION</div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+'use strict';
+const KEY='academy_elite_v3_progress';
+const ranks=[{name:'F',xp:0,desc:'Awal perjalanan'},{name:'E',xp:200,desc:'Mulai berkembang'},{name:'D',xp:500,desc:'Fondasi terbentuk'},{name:'C',xp:900,desc:'Pemikir terlatih'},{name:'B',xp:1400,desc:'Analis unggul'},{name:'A',xp:2000,desc:'Elite akademi'},{name:'S',xp:2800,desc:'Puncak akademi'}];
+const difficulty={easy:{time:60,xp:5},medium:{time:45,xp:10},hard:{time:30,xp:20},ayanokoji:{time:20,xp:50}};
+const categories=['Logika','Analisis & Penalaran','Memori & Perhatian','Matematika Cepat','Strategi'];
+const quotes=[
+'Ketenangan memberi ruang bagi pikiran untuk melihat hal yang terlewat oleh kepanikan.',
+'Kemampuan tumbuh ketika rasa ingin tahu lebih besar daripada rasa takut salah.',
+'Jangan buru-buru menyimpulkan; kumpulkan fakta, periksa pola, lalu putuskan.',
+'Disiplin kecil yang diulang akan mengalahkan semangat besar yang cepat padam.',
+'Kecerdasan bukan hanya mengetahui jawaban, tetapi memahami alasan di baliknya.',
+'Orang yang mau mengevaluasi diri selalu memiliki kesempatan untuk menjadi lebih baik.',
+'Rencana yang baik tetap membutuhkan keberanian untuk menyesuaikan diri.',
+'Perhatikan detail, tetapi jangan kehilangan gambaran besarnya.',
+'Kesalahan adalah data untuk memperbaiki strategi berikutnya.',
+'Berpikir jernih adalah kekuatan yang dapat dilatih setiap hari.',
+'Jangan mengukur kemajuan hanya dari kemenangan; ukur juga dari pelajaran.',
+'Pertanyaan yang tepat sering membuka jalan menuju jawaban yang lebih baik.',
+'Konsistensi membuat kemampuan yang biasa menjadi luar biasa.',
+'Keputusan terbaik lahir dari fakta, empati, dan pertimbangan yang matang.',
+'Belajar bukan perlombaan melawan orang lain, melainkan proses melampaui diri kemarin.',
+'Kecepatan berguna, tetapi ketepatan menentukan kualitas.',
+'Jadilah pengamat yang teliti dan pembelajar yang rendah hati.',
+'Strategi yang kuat tidak perlu merugikan orang lain untuk berhasil.',
+'Ketika situasi berubah, pikiran yang fleksibel akan menemukan pilihan baru.',
+'Fokus pada hal yang bisa kamu kendalikan: persiapan, sikap, dan usaha.',
+'Kemampuan mendengar dapat memberi informasi yang tidak ditemukan dari asumsi.',
+'Jangan takut memulai dari dasar; fondasi menentukan tinggi sebuah bangunan.',
+'Pikiran kritis memeriksa bukti sebelum menerima kesimpulan.',
+'Tujuan besar menjadi lebih dekat ketika dipecah menjadi langkah sederhana.',
+'Kemenangan paling bermakna adalah kemajuan yang kamu bangun dengan jujur.',
+'Berikan waktu pada pikiran untuk memahami, bukan sekadar menghafal.',
+'Rasa ingin tahu adalah awal dari setiap penemuan.',
+'Pemimpin yang baik membuat timnya ikut berkembang.',
+'Kendalikan responsmu, bukan pilihan dan perasaan orang lain.',
+'Terus berkembang, tetapi jangan lupa menjaga kesehatan dan keseimbangan.'
+];
+let state=loadState(),current=null,practiceTimer=null,practiceLeft=0,exam=null,examTimer=null,examLeft=900,answeredThisSession=0,practiceAnswered=false,practiceReview=[];
+function defaultState(){return {xp:0,correct:0,answered:0,streak:0,lastDay:'',missionDay:'',missionCorrect:0,missionDone:false,history:[],byCategory:{},byDifficulty:{}}}
+function loadState(){try{let v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&typeof v==='object'?{...defaultState(),...v}:defaultState()}catch(e){return defaultState()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('Penyimpanan penuh atau tidak tersedia.')}renderStats()}
+function dayKey(){return new Date().toLocaleDateString('en-CA')}
+function updateDaily(){let d=dayKey();if(state.missionDay!==d){state.missionDay=d;state.missionCorrect=0;state.missionDone=false}if(state.lastDay!==d){let y=new Date();y.setDate(y.getDate()-1);let yd=y.toLocaleDateString('en-CA');state.streak=state.lastDay===yd?state.streak+1:1;state.lastDay=d;save()}}
+function rankIndex(){let i=0;ranks.forEach((r,n)=>{if(state.xp>=r.xp)i=n});return i}
+function rankName(){return ranks[rankIndex()].name}
+function level(){return Math.floor(state.xp/200)+1}
+function renderStats(){let xp=Math.max(0,state.xp),ri=rankIndex();set('xp',xp);set('level',level());set('rank',ranks[ri].name);set('rankText',ranks[ri].desc);set('streak',state.streak+' 🔥');set('xpbar',(xp%200)/2+'%');set('xpnext',(xp%200)+' / 200 XP');set('missionProgress',Math.min(5,state.missionCorrect)+' / 5 jawaban benar hari ini');set('missionBar',Math.min(100,state.missionCorrect*20)+'%');set('missionStatus',state.missionDone?'SELESAI':'BELUM SELESAI');set('correctTotal',state.correct);set('answeredTotal',state.answered);set('accuracy',(state.answered?Math.round(state.correct/state.answered*100):0)+'%');set('statXP',xp);set('profileRank','Kasta '+rankName());set('profileInfo','Level '+level()+' • '+xp+' XP • '+state.streak+' hari streak');renderCharts();renderHistory()}
+function set(id,v){let e=document.getElementById(id);if(e)e.textContent=v}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='stats')renderStats();if(id==='quotes')randomQuote();window.scrollTo({top:0,behavior:'smooth'})}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),2200)}
+function addXP(n){state.xp=Math.max(0,state.xp+n);save();toast((n>=0?'+':'')+n+' XP');}
+function rand(n){return Math.floor(Math.random()*n)}
+function pick(a){return a[rand(a.length)]}
+function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=rand(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
+function makeQ(cat,diff){
+ const hard=diff==='hard'||diff==='ayanokoji',easy=diff==='easy';
+ let q,answer,explain,opts;
+ if(cat==='Logika'){
+  let start=easy?rand(8)+1:rand(30)+5,step=easy?rand(4)+2:rand(9)+3,seq=[0,1,2,3].map(i=>start+i*step);
+  q='Perhatikan pola angka berikut: '+seq.join(', ')+', ... Angka selanjutnya adalah?';answer=start+4*step;explain='Pola bertambah secara tetap sebesar '+step+' pada setiap langkah.';
+  opts=[answer,answer+step,answer- step,answer+2*step];
+ }else if(cat==='Analisis & Penalaran'){
+  let names=['Raka','Nadia','Dimas','Sinta','Bima'],person=pick(names),days=easy?3:5,needed=easy?2:3;
+  q=person+' menyelesaikan '+needed+' dari '+days+' tahap persiapan sebelum tenggat. Informasi tambahan apa yang paling dibutuhkan untuk menilai apakah targetnya tercapai?';
+  answer='Batas waktu dan durasi tiap tahap';opts=[answer,'Warna alat tulis yang dipakai','Jumlah teman di kelas lain','Merek tas yang digunakan'];explain='Penilaian target membutuhkan informasi yang relevan, terutama tenggat dan waktu penyelesaian setiap tahap.';
+ }else if(cat==='Memori & Perhatian'){
+  let n=easy?4:hard?7:5,seq=Array.from({length:n},()=>rand(9)+1),shown=seq.join(' - ');
+  q='Ingat urutan angka ini: '+shown+'. Angka ke-'+(easy?2:n-1)+' adalah?';answer=seq[(easy?2:n-1)-1];explain='Perhatikan posisi yang diminta, lalu cocokkan dengan urutan angka yang ditampilkan.';
+  opts=[answer,answer+1,((answer+2)%9)+1,Math.max(1,answer-1)];
+ }else if(cat==='Matematika Cepat'){
+  let a=easy?rand(15)+3:rand(70)+20,b=easy?rand(12)+2:rand(40)+5,op=pick(['+','-','×']);if(op==='-'&&b>a)[a,b]=[b,a];
+  answer=op==='+'?a+b:op==='-'?a-b:a*b;q='Hitung dengan teliti: '+a+' '+op+' '+b+' = ?';explain='Kerjakan operasi '+(op==='×'?'perkalian':op==='+'?'penjumlahan':'pengurangan')+' sesuai urutan yang diberikan.';
+  opts=[answer,answer+(rand(5)+1),Math.max(0,answer-(rand(5)+1)),answer+(rand(8)+5)];
+ }else{
+  let scenario=pick(['Dalam kerja kelompok, dua anggota memiliki pendapat berbeda tentang pembagian tugas.','Kamu menerima informasi yang belum terverifikasi menjelang presentasi.','Tim menghadapi perubahan rencana saat waktu persiapan terbatas.']);
+  q=scenario+' Strategi paling efektif dan etis adalah?';answer='Kumpulkan fakta, dengarkan semua pihak, lalu sepakati langkah yang adil';opts=[answer,'Menyalahkan satu orang agar keputusan cepat','Menyebarkan asumsi agar semua mengikuti','Mengabaikan masalah sampai selesai sendiri'];explain='Strategi yang baik memakai informasi, komunikasi, dan pertimbangan adil tanpa memanipulasi atau merugikan orang lain.';
+ }
+ if(diff==='medium'&&cat==='Matematika Cepat'){let c=rand(5)+2;answer=(answer||0)+c;q+=' Kemudian tambahkan '+c+'.';explain+=' Langkah kedua adalah menambahkan '+c+'.';opts=[answer,answer+c,answer-c,answer+2*c]}
+ if(diff==='hard'&&cat==='Logika'){let d=rand(5)+2;let seq2=[2,5,10,17];answer=26+d-2;q='Pola bertingkat: 2, 5, 10, 17, ... Jika selisih bertambah 2 setiap langkah, angka berikutnya adalah?';answer=26;explain='Selisihnya 3, 5, 7, sehingga selanjutnya 9; 17 + 9 = 26.';opts=[26,25,27,28]}
+ let unique=[...new Set(opts)];while(unique.length<4)unique.push(answer+unique.length+3);unique=shuffle(unique.slice(0,4));if(!unique.includes(answer)){unique[0]=answer;unique=shuffle(unique)}
+ return {cat,q,opts:unique,answer,explain,diff};
+}
+function generateQuestion(cat,diff){if(cat==='all')cat=pick(categories);return makeQ(cat,diff)}
+function checkDifficulty(){let locked=document.getElementById('difficulty').value==='ayanokoji'&&rankIndex()<4;document.getElementById('lockNotice').classList.toggle('hidden',!locked)}
+function checkExamDifficulty(){let locked=document.getElementById('examDifficulty').value==='ayanokoji'&&rankIndex()<4;document.getElementById('examLock').classList.toggle('hidden',!locked)}
+function startPractice(){let diff=document.getElementById('difficulty').value;if(diff==='ayanokoji'&&rankIndex()<4){toast('Mode ini terbuka setelah kasta B.');return}clearInterval(practiceTimer);answeredThisSession=0;document.body.classList.toggle('darkmode',diff==='ayanokoji');document.getElementById('watch').classList.toggle('hidden',diff!=='ayanokoji');document.getElementById('practiceBox').classList.remove('hidden');nextPractice(true)}
+function nextPractice(first=false){clearInterval(practiceTimer);if(answeredThisSession>=5){answeredThisSession=0;practiceReview=[]}practiceAnswered=false;let diff=document.getElementById('difficulty').value;current=generateQuestion(document.getElementById('category').value,diff);practiceLeft=difficulty[diff].time;set('qCategory',current.cat.toUpperCase());set('qCount','Soal latihan • '+(answeredThisSession+1));set('question',current.q);set('timer',practiceLeft+' detik');let f=document.getElementById('feedback');f.className='feedback hidden';f.textContent='';document.getElementById('nextBtn').classList.add('hidden');let box=document.getElementById('options');box.innerHTML='';current.opts.forEach((o,i)=>{let b=document.createElement('button');b.className='choice';b.textContent='ABCD'[i]+'. '+o;b.onclick=()=>answerPractice(i,b);box.appendChild(b)});practiceTimer=setInterval(()=>{practiceLeft--;set('timer',practiceLeft+' detik');if(practiceLeft<=0){clearInterval(practiceTimer);answerPractice(-1,null,true)}},1000)}
+function answerPractice(i,btn,timeout=false){if(!current||practiceAnswered)return;practiceAnswered=true;clearInterval(practiceTimer);let diff=current.diff,ok=i>=0&&current.opts[i]===current.answer;state.answered++;let ckey=current.cat;state.byCategory[ckey]??={c:0,a:0};state.byCategory[ckey].a++;state.byDifficulty[diff]??={c:0,a:0};state.byDifficulty[diff].a++;answeredThisSession++;practiceReview.push({q:current.q,answer:current.answer,explain:current.explain,ok});if(ok){state.correct++;state.byCategory[ckey].c++;state.byDifficulty[diff].c++;if(state.missionCorrect<5&&!state.missionDone)state.missionCorrect++;addXP(difficulty[diff].xp);document.body.classList.add('confetti');setTimeout(()=>document.body.classList.remove('confetti'),450)}else if(diff==='ayanokoji')addXP(-5);
+ if(state.missionCorrect>=5&&!state.missionDone){state.missionDone=true;addXP(50);toast('Misi harian selesai! +50 XP');randomQuote()}
+ state.history.unshift({date:new Date().toLocaleString('id-ID'),cat:ckey,diff,ok});state.history=state.history.slice(0,40);save();document.querySelectorAll('#options .choice').forEach((b,j)=>{b.disabled=true;if(current.opts[j]===current.answer)b.classList.add('correct');if(j===i&&!ok)b.classList.add('wrong')});
+ let f=document.getElementById('feedback');f.classList.remove('hidden');f.classList.add(ok?'good':'bad');let show;if(diff==='ayanokoji'){show=answeredThisSession>=5?'Evaluasi akhir 5 soal: '+practiceReview.map((x,n)=>(n+1)+'. '+(x.ok?'Benar. ':'Belum tepat. ')+'Jawaban: '+x.answer+'. '+x.explain).join(' | '):'Pembahasan Mode Ayanokoji akan ditampilkan setelah 5 soal.'}else{show='Pembahasan: '+current.explain}f.textContent=(ok?'Benar! ':'Belum tepat. ')+(timeout?'Waktu habis. ':'')+show;document.getElementById('nextBtn').classList.remove('hidden');document.getElementById('nextBtn').textContent='Soal Berikutnya'}
+function renderCharts(){let el=document.getElementById('categoryChart');if(!el)return;el.innerHTML='';categories.forEach(c=>{let v=state.byCategory[c]||{c:0,a:0},pct=v.a?Math.round(v.c/v.a*100):0;let d=document.createElement('div');d.className='barrow';d.innerHTML='<span>'+c+'</span><div class="bar"><i style="width:'+pct+'%"></i></div><b>'+pct+'%</b>';el.appendChild(d)})}
+function renderHistory(){let el=document.getElementById('history');if(!el)return;el.innerHTML='';if(!state.history.length){el.textContent='Belum ada riwayat latihan.';return}state.history.slice(0,12).forEach(h=>{let d=document.createElement('div');d.className='history';d.textContent=(h.ok?'✓ ':'✕ ')+h.cat+' • '+h.diff+' • '+h.date;el.appendChild(d)})}
+function startExam(){let diff=document.getElementById('examDifficulty').value;if(diff==='ayanokoji'&&rankIndex()<4){toast('Mode ini terbuka setelah kasta B.');return}clearInterval(examTimer);document.body.classList.toggle('darkmode',diff==='ayanokoji');exam={diff,questions:Array.from({length:20},()=>generateQuestion('all',diff)),index:0,correct:0,done:false};examLeft=900;document.getElementById('examSetup').classList.add('hidden');document.getElementById('examResult').classList.add('hidden');document.getElementById('examBox').classList.remove('hidden');document.getElementById('examWatch').classList.toggle('hidden',diff!=='ayanokoji');showExamQuestion();examTimer=setInterval(()=>{examLeft--;set('examTimer',Math.floor(examLeft/60)+':'+String(examLeft%60).padStart(2,'0'));if(examLeft<=0)finishExam(true)},1000)}
+function showExamQuestion(){let q=exam.questions[exam.index];set('examCounter','SOAL '+(exam.index+1)+'/20');set('examQuestion',q.q);let el=document.getElementById('examOptions');el.innerHTML='';q.opts.forEach((o,i)=>{let b=document.createElement('button');b.className='choice';b.textContent='ABCD'[i]+'. '+o;b.onclick=()=>{if(exam.selected!==undefined)return;exam.selected=i;exam.currentCorrect=q.opts[i]===q.answer;if(exam.currentCorrect)exam.correct++;el.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add(exam.currentCorrect?'correct':'wrong');document.getElementById('examNext').disabled=false};el.appendChild(b)});exam.selected=undefined;document.getElementById('examNext').disabled=true;document.getElementById('examNext').textContent=exam.index===19?'Selesaikan Try Out':'Berikutnya'}
+function examNext(){if(exam.selected===undefined)return;if(exam.index<19){exam.index++;showExamQuestion()}else finishExam(false)}
+function finishExam(timeout){if(!exam||exam.done)return;exam.done=true;clearInterval(examTimer);let d=exam.diff,correct=exam.correct;state.answered+=20;state.correct+=correct;exam.questions.forEach(q=>{state.byCategory[q.cat]??={c:0,a:0};state.byCategory[q.cat].a++;state.byDifficulty[d]??={c:0,a:0};state.byDifficulty[d].a++});let xp=correct*difficulty[d].xp+100;state.xp+=xp;state.history.unshift({date:new Date().toLocaleString('id-ID'),cat:'Try Out',diff:d,ok:correct+'/20'});state.history=state.history.slice(0,40);save();document.getElementById('examBox').classList.add('hidden');let r=document.getElementById('examResult');r.classList.remove('hidden');r.innerHTML='<h3>Hasil Try Out</h3><div class="question">'+correct+' / 20 benar</div><p class="muted">Nilai: '+Math.round(correct/20*100)+'% • '+(timeout?'Waktu habis':'Selesai')+'</p><p class="muted">XP diperoleh: +'+xp+' (termasuk bonus penyelesaian +100 XP)</p><h3>Evaluasi Jawaban</h3>';exam.questions.forEach((q,i)=>{let p=document.createElement('p');p.className='muted';p.textContent=(i+1)+'. '+q.cat+' — Jawaban: '+q.answer+'. '+q.explain;r.appendChild(p)});let b=document.createElement('button');b.className='btn wide';b.textContent='Coba Lagi';b.onclick=()=>{document.getElementById('examSetup').classList.remove('hidden');r.classList.add('hidden')};r.appendChild(b);document.body.classList.remove('darkmode')}
+function randomQuote(){set('quoteText','“'+pick(quotes)+'”')}
+function renderQuotes(){let el=document.getElementById('quoteList');quotes.forEach((q,i)=>{let d=document.createElement('div');d.className='history';d.textContent=(i+1)+'. “'+q+'”';el.appendChild(d)})}
+function exportProgress(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='academy-elite-progress.json';a.click();URL.revokeObjectURL(url);toast('Data progres diekspor.')}
+function resetProgress(){if(!confirm('Yakin ingin menghapus semua progres? Tindakan ini tidak dapat dibatalkan.'))return;state=defaultState();save();updateDaily();renderStats();toast('Progres direset.')}
+updateDaily();renderStats();renderQuotes();randomQuote();checkDifficulty();checkExamDifficulty();
+</script>
+</body>
+</html>
